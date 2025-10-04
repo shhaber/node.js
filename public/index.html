@@ -1,61 +1,61 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>نظام إدارة المشاريع - Node.js</title>
+  <title>Project Management System - Node.js</title>
   <link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
   <header>
-    <h1>نظام إدارة المشاريع</h1>
-    <p>واجهة بسيطة تُنشئ وتعرض وتحرّر وتحذف المشاريع عبر REST API.</p>
+    <h1>Project Management System</h1>
+    <p>A simple interface to create, view, edit, and delete projects via a REST API.</p>
   </header>
 
   <main>
     <section id="form-section" class="card">
-      <h2 id="form-title">إنشاء/تحرير مشروع</h2>
+      <h2 id="form-title">Create/Edit Project</h2>
       <form id="project-form">
         <input type="hidden" id="project-id"/>
-        <label>اسم المشروع
-          <input id="name" required placeholder="مثال: تطبيق المتجر"/>
+        <label>Project Name
+          <input id="name" required placeholder="Example: Store App"/>
         </label>
-        <label>الوصف
-          <textarea id="description" rows="3" placeholder="نبذة مختصرة عن المشروع"></textarea>
+        <label>Description
+          <textarea id="description" rows="3" placeholder="Brief description of the project"></textarea>
         </label>
-        <label>الحالة
+        <label>Status
           <select id="status">
-            <option value="active">نشط</option>
-            <option value="paused">متوقف مؤقتًا</option>
-            <option value="done">مكتمل</option>
+            <option value="active">Active</option>
+            <option value="paused">Paused</option>
+            <option value="done">Completed</option>
           </select>
         </label>
 
         <details>
-          <summary>فريق العمل (اختياري)</summary>
+          <summary>Team Members (Optional)</summary>
           <div id="team-editor"></div>
-          <button type="button" id="add-member">إضافة عضو</button>
+          <button type="button" id="add-member">Add Member</button>
         </details>
 
         <div class="actions">
-          <button type="submit">حفظ</button>
-          <button type="button" id="reset-btn" class="ghost">إلغاء</button>
+          <button type="submit">Save</button>
+          <button type="button" id="reset-btn" class="ghost">Cancel</button>
         </div>
       </form>
     </section>
 
     <section>
-      <h2>المشاريع</h2>
+      <h2>Projects</h2>
       <div id="projects" class="grid"></div>
     </section>
   </main>
 
   <template id="member-template">
     <div class="member-row">
-      <input placeholder="الاسم"/>
-      <input placeholder="الدور"/>
-      <input placeholder="رابط صورة (اختياري)"/>
-      <button type="button" class="remove">حذف</button>
+      <input placeholder="Name"/>
+      <input placeholder="Role"/>
+      <input placeholder="Image URL (Optional)"/>
+      <button type="button" class="remove">Remove</button>
     </div>
   </template>
 
@@ -68,8 +68,8 @@
       <p class="desc"></p>
       <div class="team"></div>
       <div class="actions">
-        <button class="edit">تحرير</button>
-        <button class="danger delete">حذف</button>
+        <button class="edit">Edit</button>
+        <button class="danger delete">Delete</button>
       </div>
     </article>
   </template>
