@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>نظام إدارة المشاريع - Node.js</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header>
+    <h1>نظام إدارة المشاريع</h1>
+    <p>واجهة بسيطة تُنشئ وتعرض وتحرّر وتحذف المشاريع عبر REST API.</p>
+  </header>
+
+  <main>
+    <section id="form-section" class="card">
+      <h2 id="form-title">إنشاء/تحرير مشروع</h2>
+      <form id="project-form">
+        <input type="hidden" id="project-id"/>
+        <label>اسم المشروع
+          <input id="name" required placeholder="مثال: تطبيق المتجر"/>
+        </label>
+        <label>الوصف
+          <textarea id="description" rows="3" placeholder="نبذة مختصرة عن المشروع"></textarea>
+        </label>
+        <label>الحالة
+          <select id="status">
+            <option value="active">نشط</option>
+            <option value="paused">متوقف مؤقتًا</option>
+            <option value="done">مكتمل</option>
+          </select>
+        </label>
+
+        <details>
+          <summary>فريق العمل (اختياري)</summary>
+          <div id="team-editor"></div>
+          <button type="button" id="add-member">إضافة عضو</button>
+        </details>
+
+        <div class="actions">
+          <button type="submit">حفظ</button>
+          <button type="button" id="reset-btn" class="ghost">إلغاء</button>
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <h2>المشاريع</h2>
+      <div id="projects" class="grid"></div>
+    </section>
+  </main>
+
+  <template id="member-template">
+    <div class="member-row">
+      <input placeholder="الاسم"/>
+      <input placeholder="الدور"/>
+      <input placeholder="رابط صورة (اختياري)"/>
+      <button type="button" class="remove">حذف</button>
+    </div>
+  </template>
+
+  <template id="card-template">
+    <article class="card">
+      <div class="card-header">
+        <h3 class="title"></h3>
+        <span class="status"></span>
+      </div>
+      <p class="desc"></p>
+      <div class="team"></div>
+      <div class="actions">
+        <button class="edit">تحرير</button>
+        <button class="danger delete">حذف</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
